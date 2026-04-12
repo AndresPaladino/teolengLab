@@ -9,7 +9,7 @@ def programa2(RutaFactura):
     texto = programa1(RutaFactura)
 
     #Patrones
-    patronFecha = r"FECHA:\s*(\d{2})-(\d{2})-(\d{4})"
+    patronFecha = r"FECHA:\s*(\d{2})(-|/)(\d{2})(-|/)(\d{4})"
     patronMonto = r"BANCARIO\s*(\d+),(\d{2})"
 
     #Busqueda
@@ -17,7 +17,7 @@ def programa2(RutaFactura):
     texMonto = re.search(patronMonto, texto)
 
     #Textos extraídos
-    fecha = f"{texFecha.group(3)}-{texFecha.group(2)}-{texFecha.group(1)}"
+    fecha = f"{texFecha.group(5)}-{texFecha.group(3)}-{texFecha.group(1)}" 
     monto = f"{texMonto.group(1)},{texMonto.group(2)}"
 
     return fecha, monto

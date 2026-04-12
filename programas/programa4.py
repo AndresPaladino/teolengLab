@@ -3,7 +3,7 @@ import re
 import sys
 
 def programa4(RutaXML):
-    with open(RutaXML) as f:
+    with open(RutaXML, 'r', encoding='utf-8') as f:
         text = f.read()
     return text
   
