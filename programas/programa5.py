@@ -1,16 +1,14 @@
 # -*- coding: utf-8 -*-
 import re
 import sys
-from programa2 import programa2
-from programa4 import programa4
 
-def programa5(RutaPdf, RutaXML):
-    fecha, monto = programa2(RutaPdf)
-    xml_text = programa4(RutaXML)
-
-    patron = r'<BanTeng:Movimiento\s+TipoMov="C"\s+Importe="' + re.escape(monto) + r'"\s+Fecha="' + re.escape(fecha) + r'"'
-    resultado = re.search(patron, xml_text) is not None
-
+def programa5(RutaPdf,RutaXML):
+    resultado = False
+    
+    '''
+    SU CÓDIGO
+    '''
+    
     if resultado:
         return(True)
     else:
@@ -27,6 +25,6 @@ if __name__ == '__main__':
     else:
         ret = "No encontrado"
     
-    f = open(salida, 'w')  # abrir archivo salida
+    f = open(salida, 'w', encoding='utf-8') # abrir archivo salida
     f.write(ret)           # escribir archivo salida
     f.close()              # cerrar archivo salida
